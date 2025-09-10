@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1 id = "titulo">Bem vindo</h1>
+    <p>Clique no botao abaixo para trocar a cor de fundo</p>
+    <button onclick = "trocar()">Clique aqui</button>
+
+    <div class = "div">
+        <script>
+            function trocar(){
+                const hora = new Date().getHours();
+                let cor;
+                let mensagem;
+
+                if (hora >= 6 && hora < 12){
+                cor =  "#FFD700";
+                mensagem = "Bom dia 😁";
+                }
+                else if (hora >= 12 && hora < 18){
+                cor = "#FF8C00";
+                mensagem = "Boa tarde😃";
+                }
+                else if(hora >= 18 && hora < 23){
+                cor = '#1E90FF';
+                mensagem = "Boa noite🤗";
+                }
+                else {
+                cor = "#2F4F4F";
+                mensagem = "Boa madrugada😣";
+                }
+
+            document.body.style.backgroundColor = cor;
+            document.getElementById('titulo').innerHTML = mensagem;
+            }
+
+        </script>
+    </div>
+
+    <style>
+      
+        body{  
+            background-color:cornflowerblue;
+            transition: background-color 1.6s;
+            text-align: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            padding-top: 70px;
+        }
+        button{
+            padding: 10px 20px;
+            font-size: medium;
+            margin-top: 29px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        @media(max-width:768px){
+            body{
+                font-size:35px; padding-top: 50px;
+            } 
+            button{
+                font-size:34px; padding:8px 16px;
+            }
+        }
+    </style>
+
+
+</body>
+</html>
